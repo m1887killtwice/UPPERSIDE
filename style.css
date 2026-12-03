@@ -390,6 +390,19 @@ a, button, .card, .btn, .nav-links a {
   cursor: url('cursor.png'), pointer;
 }
 
+/* Efek Smooth untuk Gravitasi */
+.card {
+  /* ... kode lain yang sudah ada ... */
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efek membal saat kembali */
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  html { cursor: auto; }
+  a, button, .card, .btn, .nav-links a { cursor: auto; }
+}
+
 @media (max-width: 640px) {
   .nav-links { display: none; }
   .section-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
