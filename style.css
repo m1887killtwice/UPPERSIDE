@@ -1,0 +1,402 @@
+:root {
+  --bg: #050706;
+  --surface: rgba(16, 22, 19, 0.72);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(230, 57, 70, 0.7);
+  --accent: #e63946;        /* Crimson Red */
+  --accent-green: #2d6a4f;  /* Pine Green */
+  --accent-gold: #f4d35e;   /* Warm Gold */
+  --accent-glow: rgba(230, 57, 70, 0.25);
+  --green-glow: rgba(45, 106, 79, 0.28);
+  --text-main: #f4f4f6;
+  --text-muted: #98a29e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(circle at 15% 15%, var(--green-glow) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--accent-glow) 0%, transparent 45%);
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Efek Salju Murni CSS (Ringan) */
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 1rem;
+  user-select: none;
+  animation: snowfall linear infinite;
+}
+
+.snowflake:nth-child(1)  { left: 8%;  animation-duration: 11s; animation-delay: 0s; font-size: 0.85rem; }
+.snowflake:nth-child(2)  { left: 18%; animation-duration: 14s; animation-delay: 2s; font-size: 1.1rem; }
+.snowflake:nth-child(3)  { left: 29%; animation-duration: 10s; animation-delay: 4s; font-size: 0.75rem; }
+.snowflake:nth-child(4)  { left: 41%; animation-duration: 15s; animation-delay: 1s; font-size: 1rem; }
+.snowflake:nth-child(5)  { left: 53%; animation-duration: 12s; animation-delay: 5s; font-size: 0.9rem; }
+.snowflake:nth-child(6)  { left: 64%; animation-duration: 13s; animation-delay: 3s; font-size: 1.15rem; }
+.snowflake:nth-child(7)  { left: 74%; animation-duration: 9s;  animation-delay: 6s; font-size: 0.8rem; }
+.snowflake:nth-child(8)  { left: 83%; animation-duration: 14s; animation-delay: 2s; font-size: 0.95rem; }
+.snowflake:nth-child(9)  { left: 91%; animation-duration: 11s; animation-delay: 4s; font-size: 0.85rem; }
+.snowflake:nth-child(10) { left: 96%; animation-duration: 13s; animation-delay: 1s; font-size: 1.05rem; }
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.25rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5, 7, 6, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff, var(--accent-gold), var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.xmas-dot {
+  -webkit-text-fill-color: var(--accent-gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.nav-links a:hover {
+  color: var(--accent-gold);
+}
+
+/* Hero Section */
+.hero {
+  /* Hero Title Styling */
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 4.5rem; /* Ukuran huruf besar */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  
+  /* Gradasi warna sama seperti di Navbar (Putih -> Emas -> Merah) */
+  background: linear-gradient(90deg, #ffffff, var(--accent-gold), var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+}
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 1.5rem 3rem;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, var(--green-glow) 50%, transparent 72%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.logo-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.logo-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: lighten;
+}
+
+.hero-tag {
+  position: relative;
+  z-index: 1;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.75rem;
+}
+
+.hero-desc {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2.25rem;
+}
+
+.cta-group {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.85rem 1.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background: #c1121f;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.btn-outline {
+  background: rgba(45, 106, 79, 0.15);
+  color: var(--text-main);
+  border: 1px solid var(--accent-green);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(45, 106, 79, 0.3);
+}
+
+/* Sections */
+section {
+  padding: 5rem 6%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.section-sub {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+}
+
+/* Showroom Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 22px var(--accent-glow);
+}
+
+.card-thumb {
+  height: 190px;
+  background: linear-gradient(135deg, #0d1612, #1f1114);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  border-radius: 3px;
+  background: rgba(5, 7, 6, 0.85);
+  border: 1px solid var(--accent-green);
+  color: #52b788;
+}
+
+.badge-gold {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.card-link {
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.card-link:hover {
+  color: var(--accent-gold);
+  text-decoration: underline;
+}
+
+/* Commission Box */
+.commission-box {
+  background: linear-gradient(145deg, rgba(24, 15, 17, 0.85), rgba(11, 20, 16, 0.92));
+  border: 1px solid rgba(244, 211, 94, 0.25);
+  border-radius: 8px;
+  padding: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.commission-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.commission-info p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  max-width: 540px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+}
