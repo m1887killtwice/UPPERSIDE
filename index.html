@@ -57,7 +57,7 @@
 
     <div class="grid">
       <!-- Item 1 -->
-      <article class="card">
+      <article class="card magnetic-target">
         <div class="card-thumb">
           <span class="badge">PRIVATE</span>
           <img src="ferdy.png" alt="Ferdy">
@@ -70,7 +70,7 @@
       </article>
 
       <!-- Item 2 -->
-      <article class="card">
+      <article class="card magnetic-target">
         <div class="card-thumb">
           <span class="badge">PRIVATE</span>
           <img src="jessey.png" alt="Jessey">
@@ -83,7 +83,7 @@
       </article>
 
       <!-- Item 3 -->
-      <article class="card">
+      <article class="card magnetic-target">
         <div class="card-thumb">
           <span class="badge">PRIVATE</span>
           <img src="oten.png" alt="Oten">
@@ -113,6 +113,34 @@
   <footer>
     &copy; 2026 UpperSide Showroom & Mods. All rights reserved.
   </footer>
+
+  <!-- Script Gravitasi -->
+  <script>
+    const cards = document.querySelectorAll('.magnetic-target');
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        // Hitung jarak dari tengah kartu
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        // Efek tarik ke tengah (semakin dekat mouse ke tengah, semakin kuat tarikan)
+        const moveX = (x - centerX) * 0.1; // Ubah angka 0.1 untuk kekuatan efek
+        const moveY = (y - centerY) * 0.1;
+
+        card.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        // Kembalikan ke posisi semula saat mouse keluar
+        card.style.transform = 'translate(0px, 0px)';
+      });
+    });
+  </script>
 
 </body>
 </html>
