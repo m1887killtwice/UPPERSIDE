@@ -106,10 +106,6 @@ nav {
   -webkit-text-fill-color: transparent;
 }
 
-.xmas-dot {
-  -webkit-text-fill-color: var(--accent-gold);
-}
-
 .nav-links {
   display: flex;
   gap: 2rem;
@@ -129,30 +125,6 @@ nav {
 
 /* Hero Section */
 .hero {
-  /* Hero Title Styling */
-.hero-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 4.5rem; /* Ukuran huruf besar */
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  
-  /* Gradasi warna sama seperti di Navbar (Putih -> Emas -> Merah) */
-  background: linear-gradient(90deg, #ffffff, var(--accent-gold), var(--accent));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  
-  margin-bottom: 0.5rem;
-  line-height: 1.1;
-}
-
-/* Responsif untuk layar HP */
-@media (max-width: 640px) {
-  .hero-title {
-    font-size: 3rem;
-  }
-}
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -161,6 +133,27 @@ nav {
   text-align: center;
   padding: 6rem 1.5rem 3rem;
   position: relative;
+}
+
+/* Hero Title Styling */
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 4.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff, var(--accent-gold), var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 3rem;
+  }
 }
 
 .hero::before {
@@ -172,21 +165,6 @@ nav {
   border-radius: 50%;
   z-index: 0;
   pointer-events: none;
-}
-
-.logo-wrapper {
-  position: relative;
-  z-index: 1;
-  max-width: 420px;
-  width: 100%;
-  margin-bottom: 1.5rem;
-}
-
-.logo-wrapper img {
-  width: 100%;
-  height: auto;
-  display: block;
-  mix-blend-mode: lighten;
 }
 
 .hero-tag {
@@ -313,13 +291,14 @@ section {
   font-size: 0.75rem;
   border-bottom: 1px solid var(--border);
   position: relative;
+  overflow: hidden; /* Tambahkan ini */
 }
 
 .card-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Tetap memotong agar penuh */
-  object-position: center; /* Posisi awal (tengah) */
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -333,11 +312,6 @@ section {
   background: rgba(5, 7, 6, 0.85);
   border: 1px solid var(--accent-green);
   color: #52b788;
-}
-
-.badge-gold {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
 }
 
 .card-body {
@@ -404,7 +378,29 @@ footer {
   z-index: 2;
 }
 
+/* ========================================= */
+/* CUSTOM CURSOR SECTION                     */
+/* ========================================= */
+
+html {
+  cursor: url('cursor.png'), auto;
+}
+
+a, button, .card, .btn, .nav-links a {
+  cursor: url('cursor.png'), pointer;
+}
+
 @media (max-width: 640px) {
   .nav-links { display: none; }
   .section-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  html { cursor: auto; }
+  a, button, .card, .btn, .nav-links a { cursor: auto; }
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  /* Matikan kursor custom di HP karena sentuhan lebih natural */
+  html { cursor: auto; }
+  a, button, .card, .btn, .nav-links a { cursor: auto; }
 }
