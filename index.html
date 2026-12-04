@@ -142,5 +142,28 @@
     });
   </script>
 
+    <!-- Script Trail Cursor -->
+  <script>
+    document.addEventListener('mousemove', function(e) {
+      // Buat elemen partikel baru
+      let trail = document.createElement('div');
+      trail.classList.add('trail-particle');
+      
+      // Set posisi partikel sesuai posisi mouse
+      trail.style.left = e.pageX + 'px';
+      trail.style.top = e.pageY + 'px';
+      
+      // Tambahkan ke body
+      document.body.appendChild(trail);
+
+      // Hapus partikel setelah 1 detik agar tidak menumpuk
+      setTimeout(function() {
+        trail.remove();
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
+
 </body>
 </html>
