@@ -112,17 +112,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // DATA ITEM: Sesuaikan nama file gambar dengan yang ada di foldermu
   const itemDetails = {
     'Cadonas': {
-      desc: 'Modifikasi kendaraan mewah dengan body kit custom dan interior premium. Skin ini memiliki detail high-poly yang rare.',
+      desc: 'Custom Skin // Design by Ferdy',
       images: ['ferdy.png', 'ferdy2.png', 'ferdy3.png'], 
       link: 'https://discord.gg/Z3khXF7gDk'
     },
     'Jessey': {
-      desc: 'Custom skin karakter dengan detail tekstur 4K. Cocok untuk roleplay faksi tertentu.',
-      images: ['jessey.png', 'jessey-back.png'],
+      desc: 'Custom Skin // Design by Jessey',
+      images: ['jessey.png'],
       link: 'https://discord.gg/Z3khXF7gDk'
     },
     'Oten': {
-      desc: 'Aset visual eksklusif dengan animasi khusus. Mendukung server SA-MP versi terbaru.',
+      desc: 'Custom skin // Design by Oten',
       images: ['oten.png'], 
       link: 'https://discord.gg/Z3khXF7gDk'
     }
