@@ -529,9 +529,10 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
   border: 1px solid var(--border-hover);
   border-radius: 12px;
   width: 900px;
-  height: 700px;
+  /* HAPUS height: 700px; */
   max-width: 95%;
-  max-height: 95%;
+  max-height: 90vh; /* Batasi tinggi maksimal 90% layar */
+  min-height: 500px; /* Beri tinggi minimum agar tidak terlalu gepeng */
   position: relative;
   display: flex;
   flex-direction: column;
@@ -540,7 +541,6 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
   transition: transform 0.3s ease;
   overflow: hidden;
 }
-
 .modal-overlay.active .modal-content {
   transform: scale(1);
 }
@@ -585,12 +585,13 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
 
 /* Modal Body */
 .modal-body {
-  flex: 1;
+  flex: 1; /* Ambil sisa ruang */
   padding: 1.5rem 2rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  min-height: 0;
+  min-height: 0; /* Penting agar flex child bisa bekerja dengan benar */
+  overflow: hidden; /* Mencegah body modal melebar keluar */
 }
 
 .modal-image-container {
@@ -631,12 +632,14 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
 .thumb-item.active { border-color: var(--accent); opacity: 1; }
 
 .modal-description {
-  flex: 1;
+  flex: 1; /* Mengambil sisa ruang yang ada */
   padding: 1rem;
   background: rgba(0,0,0,0.2);
   border-radius: 6px;
   border: 1px solid var(--border);
-  overflow: hidden;
+  overflow-y: auto; /* Scroll hanya di area ini */
+  display: flex;
+  flex-direction: column;
 }
 
 .modal-description p {
@@ -671,8 +674,17 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
     height: 80vh;
   }
   .modal-image-container {
-    height: 250px;
-  }
+  width: 100%;
+  height: 400px; /* Bisa kamu kurangi jika masih terasa panjang, misal jadi 300px */
+  background: #0d1612;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--border);
+  flex-shrink: 0; /* Agar gambar tidak mengecil */
+}
   .modal-body {
     padding: 1rem;
   }
