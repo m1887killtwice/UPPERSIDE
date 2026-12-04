@@ -561,7 +561,7 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
 .modal-header {
   padding: 1.2rem 2rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* Ini akan mendorong elemen ke ujung-ujungnya */
   align-items: center;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
@@ -572,6 +572,7 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
   font-family: 'Syne', sans-serif;
   font-size: 1.5rem;
   color: var(--text-main);
+  margin-right: 0.5rem; /* Sedikit jarak sebelum badge */
 }
 
 .modal-badge {
@@ -581,6 +582,8 @@ a, button, .card, .btn, .nav-links a { cursor: url('cursor.png'), pointer; }
   padding: 0.2rem 0.6rem;
   border-radius: 3px;
   font-size: 0.75rem;
+  margin-right: 1.5rem; /* Jarak dari tombol Close */
+  margin-left: 1rem;   /* Jarak dari Judul */
 }
 
 /* Modal Body */
