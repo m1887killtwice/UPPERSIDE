@@ -139,24 +139,272 @@ nav {
   position: relative;
 }
 
-/* Hero Title Styling */
+/* ========================================= */
+/* MERRY CHRISTMAS TITLE - UPPERSIDE         */
+/* ========================================= */
+
 .hero-title {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 4.5rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: linear-gradient(90deg, #ffffff, var(--accent-gold), var(--accent));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.08em;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+
+.letter-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter {
+  /* === GANTI FONT DI SINI === */
+  font-family: 'Chewy', cursive;  /* Font mirip "Parkir Liar" */
+  font-weight: 400;               /* Chewy sudah tebal bawaan */
+  font-size: 6rem;                /* Chewy lebih pendek, jadi perbesar */
+  letter-spacing: 0.02em;         /* Kurangi spacing biar lebih compact */
+  text-transform: none;           /* Chewy huruf besar semua, jadi matikan uppercase */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;                    /* Chewy auto-width, jangan fixed */
+  height: auto;
+  
+  /* Gradient merah glossy tetap sama */
+  background: linear-gradient(180deg, 
+    #ff6b6b 0%, 
+    #e63946 30%, 
+    #c1121f 60%, 
+    #e63946 80%, 
+    #ff6b6b 100%
+  );
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 0.5rem;
-  line-height: 1.1;
+  
+  /* Drop shadow lebih kuat untuk efek 3D */
+  filter: drop-shadow(0 0 10px rgba(230, 57, 70, 0.6))
+          drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+  
+  /* Stroke putih tipis untuk outline */
+  -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.35);
+  
+  animation: letterPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
 }
 
-@media (max-width: 640px) {
-  .hero-title {
-    font-size: 3rem;
+/* Setiap huruf delay muncul */
+.letter:nth-child(1) { animation-delay: 0.1s; }
+.letter:nth-child(2) { animation-delay: 0.15s; }
+.letter:nth-child(3) { animation-delay: 0.2s; }
+.letter:nth-child(4) { animation-delay: 0.25s; }
+.letter:nth-child(5) { animation-delay: 0.3s; }
+.letter:nth-child(6) { animation-delay: 0.35s; }
+.letter:nth-child(7) { animation-delay: 0.4s; }
+.letter:nth-child(8) { animation-delay: 0.45s; }
+.letter:nth-child(9) { animation-delay: 0.5s; }
+
+@keyframes letterPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ========================================= */
+/* ORNAMENTS (Hiasan di sekitar huruf)       */
+/* ========================================= */
+
+.ornament {
+  position: absolute;
+  font-size: 1.2rem;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.letter-wrapper:hover .ornament {
+  transform: scale(1.3) rotate(15deg);
+}
+
+/* Posisi ornament — seperti di gambar */
+.ornament-santa {
+  top: -12px;
+  left: -8px;
+  font-size: 1.4rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.ornament-star {
+  top: -15px;
+  right: -10px;
+  font-size: 1.1rem;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.ornament-reindeer {
+  bottom: -8px;
+  left: -12px;
+  font-size: 1.3rem;
+  animation: swing 4s ease-in-out infinite;
+}
+
+.ornament-tree {
+  top: -10px;
+  right: -8px;
+  font-size: 1.3rem;
+  animation: float 3.5s ease-in-out infinite 0.5s;
+}
+
+.ornament-snowflake {
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  animation: spin 6s linear infinite;
+}
+
+.ornament-candy {
+  bottom: -10px;
+  right: -10px;
+  font-size: 1.2rem;
+  animation: swing 3.5s ease-in-out infinite 1s;
+}
+
+.ornament-bauble {
+  top: 50%;
+  right: -14px;
+  font-size: 1rem;
+  animation: bob 2.5s ease-in-out infinite;
+}
+
+.ornament-snowman {
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.3rem;
+  animation: float 4s ease-in-out infinite 0.3s;
+}
+
+/* ========================================= */
+/* SNOW CAP ON TOP OF LETTERS                */
+/* ========================================= */
+
+.letter::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  height: 35%;
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(240, 240, 255, 0.85) 60%, 
+    rgba(220, 230, 240, 0.6) 100%
+  );
+  border-radius: 50% 50% 40% 40%;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+}
+
+/* ========================================= */
+/* LIGHT STRINGS (Lampu-lampu kecil)         */
+/* ========================================= */
+
+.letter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle 3px at 15% 50%, #ffd700 0%, transparent 100%),
+    radial-gradient(circle 3px at 85% 50%, #ff4d4d 0%, transparent 100%),
+    radial-gradient(circle 3px at 50% 20%, #00ff88 0%, transparent 100%),
+    radial-gradient(circle 3px at 50% 80%, #4d88ff 0%, transparent 100%);
+  z-index: 4;
+  pointer-events: none;
+  animation: lightsBlink 2s ease-in-out infinite alternate;
+}
+
+@keyframes lightsBlink {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* ========================================= */
+/* ORNAMENT ANIMATIONS                       */
+/* ========================================= */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1) rotate(0deg); 
+  }
+  50% { 
+    opacity: 0.6; 
+    transform: scale(1.2) rotate(20deg); 
+  }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes spin {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.1); }
+}
+
+/* ========================================= */
+/* RESPONSIVE                                */
+/* ========================================= */
+
+@media (max-width: 768px) {
+  .letter {
+    font-size: 4rem;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+  }
+  
+  .ornament {
+    font-size: 0.9rem;
+  }
+  
+  .ornament-santa,
+  .ornament-reindeer,
+  .ornament-tree,
+  .ornament-snowman {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .letter {
+    font-size: 2.8rem;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
+  }
+  
+  .ornament {
+    font-size: 0.75rem;
   }
 }
 
@@ -449,3 +697,4 @@ a, button, .card, .btn, .nav-links a {
     opacity: 0;
   }
 }
+
