@@ -98,7 +98,7 @@ nav {
   font-size: 1.1rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #ffffff, var(--accent-gold), var(--accent));
+  background: linear-gradient(90deg, #2d6a4f, #40916c, #52b788, #74c69d, #95d5b2);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
