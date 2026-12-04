@@ -20,10 +20,14 @@
 }
 
 body {
-  background-color: var(--bg);
-  background-image: 
-    radial-gradient(circle at 15% 15%, var(--green-glow) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, var(--accent-glow) 0%, transparent 45%);
+  /* GANTI NAMA FILE DI BAWAH INI DENGAN GAMBAR KAMU */
+  background-image: linear-gradient(rgba(5, 7, 6, 0.8), rgba(5, 7, 6, 0.8)), url('bg-natal.jpg');
+  
+  background-size: cover;       /* Agar gambar memenuhi layar */
+  background-position: center;  /* Agar gambar ada di tengah */
+  background-repeat: no-repeat; /* Agar gambar tidak berulang */
+  background-attachment: fixed; /* Agar gambar diam saat discroll (efek mewah) */
+  
   color: var(--text-main);
   font-family: 'JetBrains Mono', monospace;
   overflow-x: hidden;
@@ -416,4 +420,38 @@ a, button, .card, .btn, .nav-links a {
   /* Matikan kursor custom di HP karena sentuhan lebih natural */
   html { cursor: auto; }
   a, button, .card, .btn, .nav-links a { cursor: auto; }
+}
+
+/* ========================================= */
+/* TRAIL CURSOR EFFECT                       */
+/* ========================================= */
+
+.trail-particle {
+  position: fixed; /* Agar mengikuti mouse di mana saja */
+  width: 8px;
+  height: 8px;
+  background: #e63946; /* Warna trail (Emas) */
+  border-radius: 50%;
+  pointer-events: none; /* Agar tidak mengganggu klik */
+  z-index: 9999;
+  opacity: 1;
+  animation: fadeTrail 1s linear forwards;
+}
+
+/* Animasi mengecil dan memudar */
+@keyframes fadeTrail {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Opsional: Jika ingin trail juga mengikuti custom cursor gambar kamu, 
+   pastikan z-index partikel di bawah cursor gambar */
+.trail-particle {
+  z-index: 9998; 
 }
